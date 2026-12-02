@@ -1,0 +1,485 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador ¿Qué notas necesito? — Mi ruta de notas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#0D4E20',
+        'warning': '#8F4E00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3E0',
+        'on-warning-container': '#663600',
+        'info': '#16325C',
+        'on-info': '#FFFFFF',
+        'info-container': '#ECF0FF',
+        'on-info-container': '#001B3F',
+        'light-primary': '#001D42',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#16325C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#565E72',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D7E0F6',
+        'light-on-secondary-container': '#131C2C',
+        'light-tertiary': '#301700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#4E2900',
+        'light-on-tertiary-container': '#FFDCC0',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9FD',
+        'light-on-background': '#1A1B1F',
+        'light-surface': '#FAF9FD',
+        'light-surface-dim': '#DAD9DE',
+        'light-surface-bright': '#FAF9FD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F7',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EC',
+        'light-surface-container-highest': '#E3E2E6',
+        'light-on-surface': '#1A1B1F',
+        'light-surface-variant': '#E0E2EC',
+        'light-on-surface-variant': '#44474F',
+        'light-outline': '#747780',
+        'light-outline-variant': '#C4C6D0',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F1F0F4',
+        'light-inverse-primary': '#AEC7FA',
+        'dark-primary': '#AEC7FA',
+        'dark-on-primary': '#13305A',
+        'dark-primary-container': '#16325C',
+        'dark-on-primary-container': '#D7E3FF',
+        'dark-secondary': '#BEC6DD',
+        'dark-on-secondary': '#283142',
+        'dark-secondary-container': '#434C5E',
+        'dark-on-secondary-container': '#DAE2F9',
+        'dark-tertiary': '#F7BA84',
+        'dark-on-tertiary': '#4B2700',
+        'dark-tertiary-container': '#4E2900',
+        'dark-on-tertiary-container': '#FFDCC0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E6',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#38393C',
+        'dark-surface-container-lowest': '#0D0E11',
+        'dark-surface-container-low': '#1A1B1F',
+        'dark-surface-container': '#1E1F23',
+        'dark-surface-container-high': '#292A2D',
+        'dark-surface-container-highest': '#343538',
+        'dark-on-surface': '#E3E2E6',
+        'dark-surface-variant': '#44474F',
+        'dark-on-surface-variant': '#C4C6D0',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#44474F',
+        'dark-inverse-surface': '#E3E2E6',
+        'dark-inverse-on-surface': '#2F3034',
+        'dark-inverse-primary': '#455F8B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col pb-24 md:pb-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared Desktop & Mobile Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="../panel-resumen/PanelResumen.html" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-8 h-8 rounded-md bg-light-primary flex items-center justify-center text-light-on-primary">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 11l3 3 5-5"></path>
+            </svg>
+          </div>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">Mi ruta de notas</span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-1">
+          <a href="../panel-resumen/PanelResumen.html" class="px-3 py-2 rounded font-body text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">Resumen</a>
+          <a href="../asignaturas-evaluaciones/AsignaturasEvaluaciones.html" class="px-3 py-2 rounded font-body text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">Asignaturas</a>
+          <a href="../simulador-notas/SimuladorNotas.html" aria-current="page" class="px-3 py-2 rounded font-body text-label-lg bg-info-container text-light-primary">Simulador</a>
+          <a href="../reglas-decreto-67/ReglasDecreto67.html" class="px-3 py-2 rounded font-body text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">Decreto 67</a>
+          <a href="../configuracion-anio/ConfiguracionAnio.html" class="px-3 py-2 rounded font-body text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">Configuración</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md">2° Medio A</span>
+          </span>
+          <a href="../bienvenida-ingreso/BienvenidaIngreso.html" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-body text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span class="hidden sm:inline">Salir</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8 flex flex-col gap-6">
+      <!-- Top Simulation Mode Banner -->
+      <!-- COMPONENT: banner-info -->
+      <div role="region" aria-label="Modo Simulación" data-component-id="banner-info" data-component-type="banner" data-component-variant="info" class="flex items-start gap-3 p-4 rounded-md bg-info-container text-on-info-container border border-light-outline-variant">
+        <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5" aria-hidden="true">science</span>
+        <div>
+          <h1 data-design-text-token="title-md" class="font-body text-title-md">Modo Simulación: los cambios aquí no modifican tus notas reales</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md">Ajusta tus evaluaciones pendientes o calcula la nota mínima necesaria para aprobar la asignatura y cumplir el Decreto 67.</p>
+        </div>
+      </div>
+
+      <!-- Controls & Pending Evaluations -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <section class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 sm:p-6 flex flex-col gap-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-light-surface-container pb-4">
+            <label class="flex flex-col gap-1.5 flex-1">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Asignatura a simular</span>
+              <select id="sim-subject" onchange="loadSimSubject()" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-headline text-title-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="fis">Física (Actual: 3,8 · 50% pendiente)</option>
+                <option value="mat">Matemática (Actual: 5,4 · 40% pendiente)</option>
+                <option value="len">Lengua y Literatura (Actual: 6,1 · 25% pendiente)</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-1.5 w-full sm:w-40">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Meta de promedio</span>
+              <input id="sim-goal" type="number" min="1.0" max="7.0" step="0.1" value="4.0" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-mono text-mono-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+          </div>
+
+          <div id="sim-pending-list" class="flex flex-col gap-4"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-light-surface-container">
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="calculateMinimumNeeded()" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calculate</span>
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Calcular nota mínima necesaria</span>
+            </button>
+
+            <button type="button" onclick="testImpossibleGoal()" class="font-body text-label-md text-light-primary hover:underline">
+              Probar meta exigente (6,0)
+            </button>
+          </div>
+
+          <!-- Alert if impossible (> 7.0) -->
+          <div id="sim-impossible-alert" class="hidden items-start gap-3 p-4 rounded-md bg-light-error-container text-light-on-error-container border border-light-error/20" role="alert">
+            <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <div>
+              <h3 class="font-body text-title-md">Imposible alcanzar la meta con las condiciones actuales</h3>
+              <p id="sim-impossible-detail" class="font-body text-body-md">La nota mínima necesaria supera 7,0. Ajusta tu meta o revisa las ponderaciones pendientes.</p>
+            </div>
+          </div>
+
+          <!-- Success note calculation -->
+          <div id="sim-needed-info" class="hidden items-start gap-3 p-4 rounded-md bg-success-container text-on-success-container border border-success/20" role="status">
+            <span class="material-symbols-outlined text-[22px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+            <div>
+              <h3 class="font-body text-title-md">Meta alcanzable</h3>
+              <p id="sim-needed-detail" class="font-body text-body-md"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Side-by-side comparison: Estado Actual vs Escenario Simulado -->
+        <section class="lg:col-span-5 flex flex-col gap-4">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Comparativa de impacto</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+            <!-- Estado Actual -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-3">
+              <header class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant">Estado Actual</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-body text-label-md">Real</span>
+              </header>
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <div>
+                  <span class="block font-body text-label-md text-light-on-surface-variant">Promedio asignatura</span>
+                  <span id="cur-subj-avg" class="font-headline text-headline-lg text-light-error tabular-nums">3,8</span>
+                </div>
+                <div>
+                  <span class="block font-body text-label-md text-light-on-surface-variant">Promedio general</span>
+                  <span id="cur-gen-avg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">5,5</span>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-light-surface-container flex items-center gap-2 text-on-warning-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+                <span class="font-body text-label-md">Proyección provisional (1 bajo 4,0)</span>
+              </div>
+            </article>
+
+            <!-- Escenario Simulado -->
+            <article class="bg-light-surface-container-lowest border-2 border-light-primary rounded-md p-5 flex flex-col gap-3">
+              <header class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary">Escenario Simulado</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-body text-label-md">Simulación</span>
+              </header>
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <div>
+                  <span class="block font-body text-label-md text-light-on-surface-variant">Promedio asignatura</span>
+                  <span id="sim-subj-avg" class="font-headline text-headline-lg text-light-primary tabular-nums">4,2</span>
+                </div>
+                <div>
+                  <span class="block font-body text-label-md text-light-on-surface-variant">Promedio general</span>
+                  <span id="sim-gen-avg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">5,6</span>
+                </div>
+              </div>
+              <div id="sim-promo-status" class="pt-2 border-t border-light-surface-container flex items-center gap-2 text-on-success-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+                <span class="font-body text-label-md">Cumple criterios ordinarios (0 reprobadas)</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Navegación móvil" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-light-surface-container-lowest border-t border-light-outline-variant px-2 py-1.5 grid grid-cols-5 gap-1">
+      <a href="../panel-resumen/PanelResumen.html" class="flex flex-col items-center justify-center py-1 rounded text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dashboard</span>
+        <span class="font-body text-label-md">Resumen</span>
+      </a>
+      <a href="../asignaturas-evaluaciones/AsignaturasEvaluaciones.html" class="flex flex-col items-center justify-center py-1 rounded text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span>
+        <span class="font-body text-label-md">Notas</span>
+      </a>
+      <a href="../simulador-notas/SimuladorNotas.html" aria-current="page" class="flex flex-col items-center justify-center py-1 rounded bg-info-container text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calculate</span>
+        <span class="font-body text-label-md">Simular</span>
+      </a>
+      <a href="../reglas-decreto-67/ReglasDecreto67.html" class="flex flex-col items-center justify-center py-1 rounded text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">gavel</span>
+        <span class="font-body text-label-md">Reglas</span>
+      </a>
+      <a href="../configuracion-anio/ConfiguracionAnio.html" class="flex flex-col items-center justify-center py-1 rounded text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+        <span class="font-body text-label-md">Ajustes</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const simData = {
+      fis: {
+        name: 'Física',
+        currentAvg: 3.8,
+        doneWeight: 50,
+        otherSum: 23.7, // Mat 5.4 + Len 6.1 + His 5.9 + Ing 6.3
+        pending: [
+          { name: 'Prueba 2: Energía', weight: 25, simGrade: 4.5 },
+          { name: 'Proyecto experimental', weight: 25, simGrade: 4.7 }
+        ]
+      },
+      mat: {
+        name: 'Matemática',
+        currentAvg: 5.4,
+        doneWeight: 60,
+        otherSum: 22.1, // Fis 3.8 + Len 6.1 + His 5.9 + Ing 6.3
+        pending: [
+          { name: 'Prueba 2: Funciones cuadráticas', weight: 20, simGrade: 5.5 },
+          { name: 'Examen integrador anual', weight: 20, simGrade: 5.8 }
+        ]
+      },
+      len: {
+        name: 'Lengua y Literatura',
+        currentAvg: 6.1,
+        doneWeight: 75,
+        otherSum: 21.4,
+        pending: [
+          { name: 'Exposición oral', weight: 25, simGrade: 6.2 }
+        ]
+      }
+    };
+
+    let activeSim = 'fis';
+    function fmt(n) { return n.toFixed(1).replace('.', ','); }
+
+    function loadSimSubject() {
+      activeSim = document.getElementById('sim-subject').value;
+      document.getElementById('sim-impossible-alert').classList.add('hidden');
+      document.getElementById('sim-needed-info').classList.add('hidden');
+      renderPending();
+      recalcSim();
+    }
+
+    function renderPending() {
+      const s = simData[activeSim];
+      const container = document.getElementById('sim-pending-list');
+      container.innerHTML = s.pending.map((p, idx) => `
+        <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant/60 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-body text-title-md text-light-on-surface">${p.name}</h3>
+              <span class="font-body text-label-md text-light-on-surface-variant">Ponderación: ${p.weight}%</span>
+            </div>
+            <input type="number" min="1.0" max="7.0" step="0.1" value="${p.simGrade.toFixed(1)}"
+              oninput="updatePendingGrade(${idx}, this.value)"
+              id="num-${idx}"
+              class="w-20 rounded border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 font-mono text-mono-md text-right tabular-nums">
+          </div>
+          <input type="range" min="1.0" max="7.0" step="0.1" value="${p.simGrade.toFixed(1)}"
+            oninput="updatePendingGrade(${idx}, this.value)"
+            id="rng-${idx}"
+            aria-label="Nota simulada para ${p.name}"
+            class="w-full accent-light-primary cursor-pointer">
+          <div class="flex justify-between font-body text-label-md text-light-on-surface-variant tabular-nums">
+            <span>1,0</span><span>4,0 (Aprobación)</span><span>7,0</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updatePendingGrade(idx, val) {
+      const g = Math.max(1.0, Math.min(7.0, parseFloat(val) || 1.0));
+      simData[activeSim].pending[idx].simGrade = g;
+      document.getElementById(`num-${idx}`).value = g.toFixed(1);
+      document.getElementById(`rng-${idx}`).value = g.toFixed(1);
+      recalcSim();
+    }
+
+    function recalcSim() {
+      const s = simData[activeSim];
+      let weighted = s.currentAvg * s.doneWeight;
+      let totalW = s.doneWeight;
+      s.pending.forEach(p => {
+        weighted += p.simGrade * p.weight;
+        totalW += p.weight;
+      });
+      const simSubjAvg = weighted / totalW;
+      const curGenAvg = (s.otherSum + s.currentAvg) / 5;
+      const simGenAvg = (s.otherSum + simSubjAvg) / 5;
+
+      const curEl = document.getElementById('cur-subj-avg');
+      curEl.textContent = fmt(s.currentAvg);
+      curEl.className = `font-headline text-headline-lg tabular-nums ${s.currentAvg < 4.0 ? 'text-light-error' : 'text-light-primary'}`;
+      document.getElementById('cur-gen-avg').textContent = fmt(curGenAvg);
+
+      const simEl = document.getElementById('sim-subj-avg');
+      simEl.textContent = fmt(simSubjAvg);
+      simEl.className = `font-headline text-headline-lg tabular-nums ${simSubjAvg < 4.0 ? 'text-light-error' : 'text-light-primary'}`;
+      document.getElementById('sim-gen-avg').textContent = fmt(simGenAvg);
+
+      const promo = document.getElementById('sim-promo-status');
+      const fails = (activeSim === 'fis' ? (simSubjAvg < 4.0 ? 1 : 0) : 1);
+      if (fails === 0) {
+        promo.className = 'pt-2 border-t border-light-surface-container flex items-center gap-2 text-on-success-container';
+        promo.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span><span class="font-body text-label-md">Cumple criterios ordinarios (0 reprobadas)</span>';
+      } else if (simGenAvg >= 4.5) {
+        promo.className = 'pt-2 border-t border-light-surface-container flex items-center gap-2 text-on-success-container';
+        promo.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span><span class="font-body text-label-md">Cumple criterios ordinarios (1 reprobada con general ≥ 4,5)</span>';
+      } else {
+        promo.className = 'pt-2 border-t border-light-surface-container flex items-center gap-2 text-light-on-error-container';
+        promo.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span><span class="font-body text-label-md">Requiere revisión del establecimiento</span>';
+      }
+    }
+
+    function calculateMinimumNeeded() {
+      const s = simData[activeSim];
+      const goal = parseFloat(document.getElementById('sim-goal').value) || 4.0;
+      const remWeight = 100 - s.doneWeight;
+      const needed = (goal * 100 - s.currentAvg * s.doneWeight) / remWeight;
+
+      const impAlert = document.getElementById('sim-impossible-alert');
+      const okInfo = document.getElementById('sim-needed-info');
+
+      if (needed > 7.0) {
+        okInfo.classList.add('hidden');
+        impAlert.classList.remove('hidden');
+        impAlert.classList.add('flex');
+        document.getElementById('sim-impossible-detail').textContent = `Para alcanzar ${fmt(goal)} necesitarías promedio ${fmt(needed)} en tus evaluaciones pendientes, lo cual supera la nota máxima 7,0.`;
+      } else {
+        impAlert.classList.add('hidden');
+        okInfo.classList.remove('hidden');
+        okInfo.classList.add('flex');
+        const clamped = Math.max(1.0, Math.ceil(needed * 10) / 10);
+        document.getElementById('sim-needed-detail').textContent = `Necesitas al menos un ${fmt(clamped)} en cada evaluación pendiente de ${s.name} para cerrar con ${fmt(goal)}.`;
+        s.pending.forEach((_, idx) => updatePendingGrade(idx, clamped));
+      }
+    }
+
+    function testImpossibleGoal() {
+      document.getElementById('sim-goal').value = '6.0';
+      calculateMinimumNeeded();
+    }
+
+    renderPending();
+    recalcSim();
+  </script>
+
+
+</body></html>

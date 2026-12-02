@@ -1,0 +1,663 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asignaturas y sus evaluaciones — Mi ruta de notas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#0D4E20',
+        'warning': '#8F4E00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3E0',
+        'on-warning-container': '#663600',
+        'info': '#16325C',
+        'on-info': '#FFFFFF',
+        'info-container': '#ECF0FF',
+        'on-info-container': '#001B3F',
+        'light-primary': '#001D42',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#16325C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#565E72',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D7E0F6',
+        'light-on-secondary-container': '#131C2C',
+        'light-tertiary': '#301700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#4E2900',
+        'light-on-tertiary-container': '#FFDCC0',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9FD',
+        'light-on-background': '#1A1B1F',
+        'light-surface': '#FAF9FD',
+        'light-surface-dim': '#DAD9DE',
+        'light-surface-bright': '#FAF9FD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F7',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EC',
+        'light-surface-container-highest': '#E3E2E6',
+        'light-on-surface': '#1A1B1F',
+        'light-surface-variant': '#E0E2EC',
+        'light-on-surface-variant': '#44474F',
+        'light-outline': '#747780',
+        'light-outline-variant': '#C4C6D0',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F1F0F4',
+        'light-inverse-primary': '#AEC7FA',
+        'dark-primary': '#AEC7FA',
+        'dark-on-primary': '#13305A',
+        'dark-primary-container': '#16325C',
+        'dark-on-primary-container': '#D7E3FF',
+        'dark-secondary': '#BEC6DD',
+        'dark-on-secondary': '#283142',
+        'dark-secondary-container': '#434C5E',
+        'dark-on-secondary-container': '#DAE2F9',
+        'dark-tertiary': '#F7BA84',
+        'dark-on-tertiary': '#4B2700',
+        'dark-tertiary-container': '#4E2900',
+        'dark-on-tertiary-container': '#FFDCC0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E6',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#38393C',
+        'dark-surface-container-lowest': '#0D0E11',
+        'dark-surface-container-low': '#1A1B1F',
+        'dark-surface-container': '#1E1F23',
+        'dark-surface-container-high': '#292A2D',
+        'dark-surface-container-highest': '#343538',
+        'dark-on-surface': '#E3E2E6',
+        'dark-surface-variant': '#44474F',
+        'dark-on-surface-variant': '#C4C6D0',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#44474F',
+        'dark-inverse-surface': '#E3E2E6',
+        'dark-inverse-on-surface': '#2F3034',
+        'dark-inverse-primary': '#455F8B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col pb-24 md:pb-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared Desktop & Mobile Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="../panel-resumen/PanelResumen.html" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-8 h-8 rounded-md bg-light-primary flex items-center justify-center text-light-on-primary">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 11l3 3 5-5"></path>
+            </svg>
+          </div>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">Mi ruta de notas</span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-1">
+          <a href="../panel-resumen/PanelResumen.html" class="px-3 py-2 rounded font-body text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">Resumen</a>
+          <a href="../asignaturas-evaluaciones/AsignaturasEvaluaciones.html" aria-current="page" class="px-3 py-2 rounded font-body text-label-lg bg-info-container text-light-primary">Asignaturas</a>
+          <a href="../simulador-notas/SimuladorNotas.html" class="px-3 py-2 rounded font-body text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">Simulador</a>
+          <a href="../reglas-decreto-67/ReglasDecreto67.html" class="px-3 py-2 rounded font-body text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">Decreto 67</a>
+          <a href="../configuracion-anio/ConfiguracionAnio.html" class="px-3 py-2 rounded font-body text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change">Configuración</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md">2° Medio A</span>
+          </span>
+          <a href="../bienvenida-ingreso/BienvenidaIngreso.html" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-body text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span class="hidden sm:inline">Salir</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8 flex flex-col gap-6">
+      <!-- Feedback Banner -->
+      <div id="eval-feedback" class="hidden" role="alert"></div>
+
+      <!-- Subject Selector & CRUD Bar -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Asignatura seleccionada</span>
+              <select id="subject-select" onchange="changeSubject()" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2 font-headline text-title-lg text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="mat">Matemática</option>
+                <option value="fis">Física</option>
+                <option value="len">Lengua y Literatura</option>
+                <option value="ori">Orientación (sin evaluaciones)</option>
+              </select>
+            </label>
+
+            <div class="flex items-center gap-2 sm:pt-5">
+              <button type="button" onclick="openSubjectModal(&#39;create&#39;)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-body text-label-md">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span>Nueva asignatura</span>
+              </button>
+              <button type="button" onclick="openSubjectModal(&#39;edit&#39;)" aria-label="Editar asignatura" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" onclick="openDeleteModal(&#39;subject&#39;)" aria-label="Eliminar asignatura" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-light-error hover:bg-light-error-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+            <div>
+              <span data-design-text-token="label-md" class="block font-body text-label-md text-light-on-surface-variant">Promedio actual</span>
+              <span id="subj-avg" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tabular-nums">5,4</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-md" class="block font-body text-label-md text-light-on-surface-variant">Porcentaje evaluado</span>
+              <span id="subj-progress" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">60%</span>
+            </div>
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openEvalModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Agregar evaluación</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Desktop Table -->
+      <section id="eval-table-wrap" aria-label="Lista de evaluaciones" class="hidden md:block">
+        <!-- COMPONENT: table-standard -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-4 py-3 font-body text-label-md text-light-on-surface-variant">Evaluación</th>
+                <th scope="col" class="px-4 py-3 font-body text-label-md text-light-on-surface-variant">Fecha</th>
+                <th scope="col" class="px-4 py-3 font-body text-label-md text-light-on-surface-variant">Período</th>
+                <th scope="col" class="px-4 py-3 font-body text-label-md text-light-on-surface-variant">Ponderación</th>
+                <th scope="col" class="px-4 py-3 font-body text-label-md text-light-on-surface-variant">Estado</th>
+                <th scope="col" class="px-4 py-3 font-body text-label-md text-light-on-surface-variant text-right">Nota</th>
+                <th scope="col" class="px-4 py-3 font-body text-label-md text-light-on-surface-variant text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="eval-tbody" class="divide-y divide-light-surface-container"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Mobile Cards -->
+      <section id="eval-cards-wrap" aria-label="Evaluaciones en móvil" class="md:hidden flex flex-col gap-3"></section>
+
+      <!-- Empty State -->
+      <section id="eval-empty-state" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-8 text-center flex-col items-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-light-surface-container-low flex items-center justify-center text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[26px]" aria-hidden="true">assignment</span>
+        </div>
+        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Aún no hay evaluaciones registradas</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-md">
+          Agrega la primera evaluación de esta asignatura para comenzar a calcular tu promedio y porcentaje evaluado.
+        </p>
+        <button type="button" onclick="openEvalModal()" class="mt-2 inline-flex items-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+          <span>Agregar primera evaluación</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Add / Edit Evaluation Modal -->
+    <div id="eval-modal" class="hidden fixed inset-0 z-50 bg-light-on-surface/40 p-4 items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="eval-modal-title">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg max-w-md w-full p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 id="eval-modal-title" class="font-headline text-title-lg text-light-on-surface">Agregar evaluación</h2>
+          <button type="button" onclick="closeEvalModal()" aria-label="Cerrar" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form onsubmit="saveEvaluation(event)" class="flex flex-col gap-4">
+          <input type="hidden" id="eval-edit-idx" value="-1">
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-md text-light-on-surface">Nombre de la evaluación</span>
+            <input id="eval-name" type="text" required placeholder="Ej. Prueba 2: Funciones" class="rounded border border-light-outline-variant px-3 py-2 font-body text-body-md">
+          </label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-label-md text-light-on-surface">Fecha</span>
+              <input id="eval-date" type="text" required placeholder="18/05/2026" class="rounded border border-light-outline-variant px-3 py-2 font-body text-body-md tabular-nums">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-label-md text-light-on-surface">Período</span>
+              <select id="eval-period" class="rounded border border-light-outline-variant px-3 py-2 font-body text-body-md">
+                <option value="1° Semestre">1° Semestre</option>
+                <option value="2° Semestre">2° Semestre</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-label-md text-light-on-surface">Ponderación (%)</span>
+              <input id="eval-weight" type="number" min="1" max="100" required value="20" class="rounded border border-light-outline-variant px-3 py-2 font-mono text-mono-md tabular-nums">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-body text-label-md text-light-on-surface">Estado</span>
+              <select id="eval-status" onchange="toggleGradeInput()" class="rounded border border-light-outline-variant px-3 py-2 font-body text-body-md">
+                <option value="Realizada">Realizada</option>
+                <option value="Pendiente">Pendiente</option>
+              </select>
+            </label>
+          </div>
+          <label id="eval-grade-wrap" class="flex flex-col gap-1">
+            <span class="font-body text-label-md text-light-on-surface">Nota (1,0 a 7,0 — acepta coma o punto)</span>
+            <input id="eval-grade" type="text" inputmode="decimal" placeholder="Ej. 5,8 o 5.8" class="rounded border border-light-outline-variant px-3 py-2 font-mono text-mono-md tabular-nums">
+          </label>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeEvalModal()" class="px-4 py-2 rounded border border-light-outline-variant font-body text-label-lg text-light-primary">Cancelar</button>
+            <button type="submit" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg">Guardar evaluación</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Subject Create/Edit Modal -->
+    <div id="subject-modal" class="hidden fixed inset-0 z-50 bg-light-on-surface/40 p-4 items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="subj-modal-title">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg max-w-md w-full p-6 flex flex-col gap-4">
+        <h2 id="subj-modal-title" class="font-headline text-title-lg text-light-on-surface">Nueva asignatura</h2>
+        <form onsubmit="saveSubject(event)" class="flex flex-col gap-4">
+          <label class="flex flex-col gap-1">
+            <span class="font-body text-label-md text-light-on-surface">Nombre de la asignatura</span>
+            <input id="subj-name-input" type="text" required placeholder="Ej. Biología" class="rounded border border-light-outline-variant px-3 py-2 font-body text-body-md">
+          </label>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeSubjectModal()" class="px-4 py-2 rounded border border-light-outline-variant font-body text-label-lg text-light-primary">Cancelar</button>
+            <button type="submit" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="hidden fixed inset-0 z-50 bg-light-on-surface/40 p-4 items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="del-modal-title">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg max-w-sm w-full p-6 flex flex-col gap-4">
+        <div class="flex items-center gap-2 text-light-error">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">warning</span>
+          <h2 id="del-modal-title" class="font-headline text-title-lg text-light-on-surface">Confirmar eliminación</h2>
+        </div>
+        <p id="del-modal-desc" class="font-body text-body-md text-light-on-surface-variant">¿Seguro que deseas eliminar este registro? Esta acción no se puede deshacer.</p>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeDeleteModal()" class="px-4 py-2 rounded border border-light-outline-variant font-body text-label-lg text-light-primary">Cancelar</button>
+          <button type="button" onclick="confirmDelete()" class="px-4 py-2 rounded bg-light-error text-light-on-error font-body text-label-lg">Eliminar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Navegación móvil" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-light-surface-container-lowest border-t border-light-outline-variant px-2 py-1.5 grid grid-cols-5 gap-1">
+      <a href="../panel-resumen/PanelResumen.html" class="flex flex-col items-center justify-center py-1 rounded text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dashboard</span>
+        <span class="font-body text-label-md">Resumen</span>
+      </a>
+      <a href="../asignaturas-evaluaciones/AsignaturasEvaluaciones.html" aria-current="page" class="flex flex-col items-center justify-center py-1 rounded bg-info-container text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">menu_book</span>
+        <span class="font-body text-label-md">Notas</span>
+      </a>
+      <a href="../simulador-notas/SimuladorNotas.html" class="flex flex-col items-center justify-center py-1 rounded text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calculate</span>
+        <span class="font-body text-label-md">Simular</span>
+      </a>
+      <a href="../reglas-decreto-67/ReglasDecreto67.html" class="flex flex-col items-center justify-center py-1 rounded text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">gavel</span>
+        <span class="font-body text-label-md">Reglas</span>
+      </a>
+      <a href="../configuracion-anio/ConfiguracionAnio.html" class="flex flex-col items-center justify-center py-1 rounded text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+        <span class="font-body text-label-md">Ajustes</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const subjectsData = {
+      mat: {
+        name: 'Matemática',
+        evals: [
+          { name: 'Prueba 1: Ecuaciones lineales', date: '14/04/2026', period: '1° Semestre', weight: 30, status: 'Realizada', grade: 5.8 },
+          { name: 'Taller 1: Geometría analítica', date: '22/05/2026', period: '1° Semestre', weight: 30, status: 'Realizada', grade: 5.0 },
+          { name: 'Prueba 2: Funciones cuadráticas', date: '18/09/2026', period: '2° Semestre', weight: 20, status: 'Pendiente', grade: null },
+          { name: 'Examen integrador anual', date: '12/11/2026', period: '2° Semestre', weight: 20, status: 'Pendiente', grade: null }
+        ]
+      },
+      fis: {
+        name: 'Física',
+        evals: [
+          { name: 'Control 1: Cinemática', date: '10/04/2026', period: '1° Semestre', weight: 25, status: 'Realizada', grade: 3.5 },
+          { name: 'Laboratorio: Leyes de Newton', date: '29/05/2026', period: '1° Semestre', weight: 25, status: 'Realizada', grade: 4.1 },
+          { name: 'Prueba 2: Trabajo y energía', date: '25/09/2026', period: '2° Semestre', weight: 25, status: 'Pendiente', grade: null },
+          { name: 'Proyecto experimental', date: '06/11/2026', period: '2° Semestre', weight: 25, status: 'Pendiente', grade: null }
+        ]
+      },
+      len: {
+        name: 'Lengua y Literatura',
+        evals: [
+          { name: 'Ensayo argumentativo', date: '18/04/2026', period: '1° Semestre', weight: 35, status: 'Realizada', grade: 6.2 },
+          { name: 'Control de lectura: Narrativa', date: '05/06/2026', period: '1° Semestre', weight: 40, status: 'Realizada', grade: 6.0 },
+          { name: 'Exposición oral', date: '20/10/2026', period: '2° Semestre', weight: 25, status: 'Pendiente', grade: null }
+        ]
+      },
+      ori: { name: 'Orientación', evals: [] }
+    };
+
+    let currentSubj = 'mat';
+    let deleteTarget = { type: null, idx: null };
+
+    function fmtGrade(n) { return n === null ? '—' : n.toFixed(1).replace('.', ','); }
+
+    function renderEvaluations() {
+      const s = subjectsData[currentSubj];
+      const tbody = document.getElementById('eval-tbody');
+      const cardsWrap = document.getElementById('eval-cards-wrap');
+      const tableWrap = document.getElementById('eval-table-wrap');
+      const emptyWrap = document.getElementById('eval-empty-state');
+
+      let doneWeight = 0, weightedSum = 0;
+      s.evals.forEach(ev => {
+        if (ev.status === 'Realizada' && ev.grade !== null) {
+          doneWeight += ev.weight;
+          weightedSum += ev.grade * ev.weight;
+        }
+      });
+      const avg = doneWeight > 0 ? (weightedSum / doneWeight) : null;
+      document.getElementById('subj-avg').textContent = avg !== null ? fmtGrade(avg) : '—';
+      document.getElementById('subj-progress').textContent = `${doneWeight}%`;
+
+      if (s.evals.length === 0) {
+        tableWrap.classList.add('hidden');
+        cardsWrap.classList.add('hidden');
+        emptyWrap.classList.remove('hidden');
+        emptyWrap.classList.add('flex');
+        return;
+      }
+
+      emptyWrap.classList.add('hidden');
+      emptyWrap.classList.remove('flex');
+      tableWrap.classList.remove('hidden');
+      cardsWrap.classList.remove('hidden');
+
+      tbody.innerHTML = s.evals.map((ev, i) => {
+        const badge = ev.status === 'Realizada'
+          ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-md"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Realizada</span>'
+          : '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-md"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>Pendiente</span>';
+        return `
+          <tr class="hover:bg-light-surface-container-low">
+            <td class="px-4 py-3.5 font-body text-body-md font-bold text-light-on-surface">${ev.name}</td>
+            <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">${ev.date}</td>
+            <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant">${ev.period}</td>
+            <td class="px-4 py-3.5 font-mono text-mono-md text-light-on-surface tabular-nums">${ev.weight}%</td>
+            <td class="px-4 py-3.5">${badge}</td>
+            <td class="px-4 py-3.5 text-right font-headline text-title-md tabular-nums ${ev.grade !== null && ev.grade < 4 ? 'text-light-error' : 'text-light-on-surface'}">${fmtGrade(ev.grade)}</td>
+            <td class="px-4 py-3.5 text-right">
+              <button type="button" onclick="openEvalModal(${i})" aria-label="Editar ${ev.name}" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></button>
+              <button type="button" onclick="openDeleteModal('eval', ${i})" aria-label="Eliminar ${ev.name}" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-error hover:bg-light-error-container"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
+            </td>
+          </tr>`;
+      }).join('');
+
+      cardsWrap.innerHTML = s.evals.map((ev, i) => {
+        const badge = ev.status === 'Realizada'
+          ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-md"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Realizada</span>'
+          : '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-md"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>Pendiente</span>';
+        return `
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-body text-title-md text-light-on-surface">${ev.name}</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant tabular-nums">${ev.date} · ${ev.period} · ${ev.weight}%</p>
+              </div>
+              <span class="font-headline text-headline-md tabular-nums ${ev.grade !== null && ev.grade < 4 ? 'text-light-error' : 'text-light-primary'}">${fmtGrade(ev.grade)}</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-light-surface-container">
+              ${badge}
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="openEvalModal(${i})" aria-label="Editar" class="w-8 h-8 rounded flex items-center justify-center text-light-primary hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+                <button type="button" onclick="openDeleteModal('eval', ${i})" aria-label="Eliminar" class="w-8 h-8 rounded flex items-center justify-center text-light-error hover:bg-light-error-container"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function changeSubject() {
+      currentSubj = document.getElementById('subject-select').value;
+      renderEvaluations();
+    }
+
+    function showFeedback(type, title, desc) {
+      const fb = document.getElementById('eval-feedback');
+      fb.className = type === 'success'
+        ? 'flex items-start gap-3 p-4 rounded-md bg-success-container text-on-success-container border border-success/20'
+        : 'flex items-start gap-3 p-4 rounded-md bg-light-error-container text-light-on-error-container border border-light-error/20';
+      fb.innerHTML = `<span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">${type === 'success' ? 'check_circle' : 'error'}</span><div><h3 class="font-body text-title-md">${title}</h3><p class="font-body text-body-md">${desc}</p></div>`;
+    }
+
+    function toggleGradeInput() {
+      const st = document.getElementById('eval-status').value;
+      document.getElementById('eval-grade-wrap').classList.toggle('hidden', st === 'Pendiente');
+    }
+
+    function openEvalModal(idx = -1) {
+      document.getElementById('eval-edit-idx').value = idx;
+      if (idx >= 0) {
+        const ev = subjectsData[currentSubj].evals[idx];
+        document.getElementById('eval-modal-title').textContent = 'Editar evaluación';
+        document.getElementById('eval-name').value = ev.name;
+        document.getElementById('eval-date').value = ev.date;
+        document.getElementById('eval-period').value = ev.period;
+        document.getElementById('eval-weight').value = ev.weight;
+        document.getElementById('eval-status').value = ev.status;
+        document.getElementById('eval-grade').value = ev.grade !== null ? ev.grade.toFixed(1).replace('.', ',') : '';
+      } else {
+        document.getElementById('eval-modal-title').textContent = 'Agregar evaluación';
+        document.getElementById('eval-name').value = '';
+        document.getElementById('eval-date').value = '20/10/2026';
+        document.getElementById('eval-weight').value = '20';
+        document.getElementById('eval-status').value = 'Realizada';
+        document.getElementById('eval-grade').value = '';
+      }
+      toggleGradeInput();
+      const modal = document.getElementById('eval-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEvalModal() {
+      const modal = document.getElementById('eval-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveEvaluation(e) {
+      e.preventDefault();
+      const idx = Number(document.getElementById('eval-edit-idx').value);
+      const status = document.getElementById('eval-status').value;
+      let grade = null;
+      if (status === 'Realizada') {
+        const raw = document.getElementById('eval-grade').value.trim().replace(',', '.');
+        grade = parseFloat(raw);
+        if (isNaN(grade) || grade < 1.0 || grade > 7.0) {
+          closeEvalModal();
+          showFeedback('error', 'Nota fuera de rango', 'Ingresa una calificación válida entre 1,0 y 7,0 (puedes usar coma o punto decimal).');
+          return;
+        }
+      }
+      const item = {
+        name: document.getElementById('eval-name').value.trim(),
+        date: document.getElementById('eval-date').value.trim(),
+        period: document.getElementById('eval-period').value,
+        weight: Number(document.getElementById('eval-weight').value),
+        status,
+        grade
+      };
+      if (idx >= 0) subjectsData[currentSubj].evals[idx] = item;
+      else subjectsData[currentSubj].evals.push(item);
+      closeEvalModal();
+      renderEvaluations();
+      showFeedback('success', 'Evaluación guardada', `Se actualizó "${item.name}" en ${subjectsData[currentSubj].name}.`);
+    }
+
+    function openSubjectModal(mode) {
+      document.getElementById('subj-modal-title').textContent = mode === 'create' ? 'Nueva asignatura' : 'Editar asignatura';
+      document.getElementById('subj-name-input').value = mode === 'edit' ? subjectsData[currentSubj].name : '';
+      document.getElementById('subj-modal-title').dataset.mode = mode;
+      const m = document.getElementById('subject-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeSubjectModal() {
+      const m = document.getElementById('subject-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function saveSubject(e) {
+      e.preventDefault();
+      const name = document.getElementById('subj-name-input').value.trim();
+      const mode = document.getElementById('subj-modal-title').dataset.mode;
+      const sel = document.getElementById('subject-select');
+      if (mode === 'create') {
+        const id = 'subj_' + Date.now();
+        subjectsData[id] = { name, evals: [] };
+        const opt = document.createElement('option');
+        opt.value = id;
+        opt.textContent = name;
+        sel.appendChild(opt);
+        sel.value = id;
+        currentSubj = id;
+      } else {
+        subjectsData[currentSubj].name = name;
+        sel.options[sel.selectedIndex].textContent = name;
+      }
+      closeSubjectModal();
+      renderEvaluations();
+      showFeedback('success', 'Asignatura guardada', `Se guardó "${name}" correctamente.`);
+    }
+
+    function openDeleteModal(type, idx = null) {
+      deleteTarget = { type, idx };
+      document.getElementById('del-modal-desc').textContent = type === 'subject'
+        ? `¿Seguro que deseas eliminar la asignatura "${subjectsData[currentSubj].name}" y todas sus evaluaciones?`
+        : `¿Seguro que deseas eliminar la evaluación "${subjectsData[currentSubj].evals[idx].name}"?`;
+      const m = document.getElementById('delete-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeDeleteModal() {
+      const m = document.getElementById('delete-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmDelete() {
+      if (deleteTarget.type === 'eval') {
+        const removed = subjectsData[currentSubj].evals.splice(deleteTarget.idx, 1)[0];
+        showFeedback('success', 'Evaluación eliminada', `Se eliminó "${removed.name}".`);
+      } else if (deleteTarget.type === 'subject') {
+        const sel = document.getElementById('subject-select');
+        if (sel.options.length <= 1) {
+          closeDeleteModal();
+          showFeedback('error', 'No se puede eliminar', 'Debe quedar al menos una asignatura registrada.');
+          return;
+        }
+        const name = subjectsData[currentSubj].name;
+        delete subjectsData[currentSubj];
+        sel.remove(sel.selectedIndex);
+        currentSubj = sel.value;
+        showFeedback('success', 'Asignatura eliminada', `Se eliminó "${name}".`);
+      }
+      closeDeleteModal();
+      renderEvaluations();
+    }
+
+    renderEvaluations();
+  </script>
+
+
+</body></html>

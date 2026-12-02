@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bienvenida e ingreso — Mi ruta de notas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#0D4E20',
+        'warning': '#8F4E00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3E0',
+        'on-warning-container': '#663600',
+        'info': '#16325C',
+        'on-info': '#FFFFFF',
+        'info-container': '#ECF0FF',
+        'on-info-container': '#001B3F',
+        'light-primary': '#001D42',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#16325C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#565E72',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D7E0F6',
+        'light-on-secondary-container': '#131C2C',
+        'light-tertiary': '#301700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#4E2900',
+        'light-on-tertiary-container': '#FFDCC0',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9FD',
+        'light-on-background': '#1A1B1F',
+        'light-surface': '#FAF9FD',
+        'light-surface-dim': '#DAD9DE',
+        'light-surface-bright': '#FAF9FD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F7',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EC',
+        'light-surface-container-highest': '#E3E2E6',
+        'light-on-surface': '#1A1B1F',
+        'light-surface-variant': '#E0E2EC',
+        'light-on-surface-variant': '#44474F',
+        'light-outline': '#747780',
+        'light-outline-variant': '#C4C6D0',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F1F0F4',
+        'light-inverse-primary': '#AEC7FA',
+        'dark-primary': '#AEC7FA',
+        'dark-on-primary': '#13305A',
+        'dark-primary-container': '#16325C',
+        'dark-on-primary-container': '#D7E3FF',
+        'dark-secondary': '#BEC6DD',
+        'dark-on-secondary': '#283142',
+        'dark-secondary-container': '#434C5E',
+        'dark-on-secondary-container': '#DAE2F9',
+        'dark-tertiary': '#F7BA84',
+        'dark-on-tertiary': '#4B2700',
+        'dark-tertiary-container': '#4E2900',
+        'dark-on-tertiary-container': '#FFDCC0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E6',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#38393C',
+        'dark-surface-container-lowest': '#0D0E11',
+        'dark-surface-container-low': '#1A1B1F',
+        'dark-surface-container': '#1E1F23',
+        'dark-surface-container-high': '#292A2D',
+        'dark-surface-container-highest': '#343538',
+        'dark-on-surface': '#E3E2E6',
+        'dark-surface-variant': '#44474F',
+        'dark-on-surface-variant': '#C4C6D0',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#44474F',
+        'dark-inverse-surface': '#E3E2E6',
+        'dark-inverse-on-surface': '#2F3034',
+        'dark-inverse-primary': '#455F8B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between px-4 py-8 sm:px-6 lg:px-8" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top subtle institutional context -->
+    <header class="max-w-5xl w-full mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-md bg-light-primary flex items-center justify-center text-light-on-primary">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 11l3 3 5-5"></path>
+          </svg>
+        </div>
+        <span data-design-text-token="title-lg" class="font-headline text-title-md sm:text-title-lg text-light-primary">Mi ruta de notas</span>
+      </div>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-info-container text-on-info-container shrink-0">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">gavel</span>
+        <span data-design-text-token="label-md" class="font-body text-label-md">Decreto 67</span>
+      </span>
+    </header>
+
+    <!-- Main centered card -->
+    <main class="max-w-lg w-full mx-auto">
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 sm:p-8 flex flex-col gap-6">
+        <div class="flex flex-col gap-3 text-center sm:text-left">
+          <div class="inline-flex items-center justify-center sm:justify-start gap-2 text-light-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Escala 1,0 a 7,0 · Docentes y estudiantes</span>
+          </div>
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+            Tu cierre de año escolar, claro desde hoy
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            Registra tus calificaciones, controla tu porcentaje de asistencia y simula qué notas necesitas para cumplir con los criterios de promoción del Decreto 67.
+          </p>
+        </div>
+
+        <!-- Feature highlights -->
+        <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+          <li class="flex sm:flex-col items-center sm:items-start gap-2 p-3 rounded bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Registro de notas</span>
+          </li>
+          <li class="flex sm:flex-col items-center sm:items-start gap-2 p-3 rounded bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">event_available</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Asistencia (85%)</span>
+          </li>
+          <li class="flex sm:flex-col items-center sm:items-start gap-2 p-3 rounded bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">calculate</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Simulador anual</span>
+          </li>
+        </ul>
+
+        <!-- Auth & Demo Actions -->
+        <div class="flex flex-col gap-3">
+          <!-- COMPONENT: button-primary -->
+          <button id="btn-google" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="handleAuth(&#39;google&#39;)" class="w-full inline-flex items-center justify-center gap-3 px-4 sm:px-5 py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <svg class="w-5 h-5 shrink-0 bg-light-surface-container-lowest rounded-full p-0.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
+            </svg>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Continuar con Google</span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <button id="btn-demo" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="handleAuth(&#39;demo&#39;)" class="w-full inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Probar datos demo</span>
+          </button>
+        </div>
+
+        <!-- Loading indicator -->
+        <div id="auth-loading" class="hidden items-center justify-center gap-2.5 p-3 rounded bg-info-container text-on-info-container" role="status" aria-live="polite">
+          <svg class="animate-spin h-5 w-5 text-on-info-container" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+          <span id="auth-loading-text" data-design-text-token="label-lg" class="font-body text-label-lg">Preparando tu espacio privado...</span>
+        </div>
+
+        <!-- Privacy Notice -->
+        <!-- COMPONENT: banner-info -->
+        <div role="region" aria-label="Aviso de privacidad" data-component-id="banner-info" data-component-type="banner" data-component-variant="info" class="flex items-start gap-3 p-4 rounded-md bg-info-container text-on-info-container border border-light-outline-variant">
+          <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">lock</span>
+          <div class="flex flex-col gap-0.5">
+            <h2 data-design-text-token="label-lg" class="font-body text-label-lg">Privacidad y resguardo de datos</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+              Esta aplicación no solicita tu contraseña de Google ni tu RUT. Cada persona usuaria accede únicamente a su espacio privado.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-5xl w-full mx-auto text-center">
+      <p data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">
+        Mi ruta de notas · Herramienta de apoyo educativo basada en el Decreto 67 (MINEDUC, Chile)
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    function handleAuth(mode) {
+      const loading = document.getElementById('auth-loading');
+      const loadingText = document.getElementById('auth-loading-text');
+      const btnGoogle = document.getElementById('btn-google');
+      const btnDemo = document.getElementById('btn-demo');
+      btnGoogle.disabled = true;
+      btnDemo.disabled = true;
+      loading.classList.remove('hidden');
+      loading.classList.add('flex');
+      loadingText.textContent = mode === 'google'
+        ? 'Verificando sesión segura con Google...'
+        : 'Cargando perfil de demostración (2° Medio A)...';
+      try {
+        localStorage.setItem('mrn_mode', mode);
+      } catch (e) {}
+      setTimeout(() => {
+        window.location.href = '../panel-resumen/PanelResumen.html';
+      }, 650);
+    }
+  </script>
+
+
+</body></html>
